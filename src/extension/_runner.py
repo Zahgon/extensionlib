@@ -69,7 +69,7 @@ class Config:
         self.builder_config = config
 
     def enabled(self) -> bool:
-        return self.enable_by_default or (get_env_option(self.builder_name, 'enable') in ('true', '1'))
+        pass
 
 
 class BuildRunner:
@@ -85,56 +85,43 @@ class BuildRunner:
 
     @property
     def root(self) -> str:
-        return self.__root
+        pass
 
     @property
     def metadata(self) -> dict:
-        return self.__metadata
+        pass
 
     @property
     def builders(self) -> BuilderCache:
-        return self.__builders
+        pass
 
     def inputs(self) -> list[str]:
         """
         Returns:
             The complete list of builder [`inputs`][extension.interface.ExtensionModules.inputs].
         """
-        return [normalize_relative_path(path) for builder in self.get_builders() for path in builder.inputs()]
+        pass
 
     def outputs(self) -> list[str]:
         """
         Returns:
             The complete list of builder [`outputs`][extension.interface.ExtensionModules.outputs].
         """
-        return [normalize_relative_path(path) for builder in self.get_builders() for path in builder.outputs()]
+        pass
 
     def generate_inputs(self, data: dict) -> None:
         """
         Args:
             data: Options specific to source distributions.
         """
-        for builder in self.get_builders():
-            builder.generate_inputs(data)
+        pass
 
     def generate_outputs(self, data: dict) -> None:
         """
         Args:
             data: Options specific to built distributions.
         """
-        for builder in self.get_builders():
-            builder.generate_outputs(data)
+        pass
 
     def get_builders(self) -> Generator[ExtensionModules, None, None]:
-        extension_modules_config = self.metadata.get(ENTRY_POINT_GROUP, {})
-        for builder_name in extension_modules_config:
-            if builder_name not in self.builders:
-                raise ValueError(f'Unknown extension module builder: {builder_name}')
-
-        for builder_name, config_entries in extension_modules_config.items():
-            for config_entry in config_entries:
-                config = Config(builder_name, config_entry)
-                if not config.enabled():
-                    continue
-
-                yield self.builders[builder_name](builder_name, self.root, self.metadata, config.builder_config)
+        pass

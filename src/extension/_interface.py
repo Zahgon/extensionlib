@@ -24,28 +24,28 @@ class ExtensionModules(ABC):
         """
         The name used to register this extension module builder.
         """
-        return self.__name
+        pass
 
     @property
     def root(self) -> str:
         """
         The project's root directory.
         """
-        return self.__root
+        pass
 
     @property
     def metadata(self) -> dict:
         """
         The [PEP 621][] project metadata.
         """
-        return self.__metadata
+        pass
 
     @property
     def config(self) -> dict:
         """
         The raw user-defined configuration.
         """
-        return self.__config
+        pass
 
     @abstractmethod
     def inputs(self) -> list[str]:
